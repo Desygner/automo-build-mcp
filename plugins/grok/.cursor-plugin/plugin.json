@@ -1,0 +1,17 @@
+{
+  "name": "automo-build",
+  "version": "0.2.1",
+  "description": "Operate Automo Build, the AI app builder, from Grok Build: build, diagnose, test and ship your projects, ask its CTO, Doctor, Security and QA agents, or host the app you write here: preview, backend and publish in one place.",
+  "author": {
+    "name": "Automo",
+    "url": "https://automo.build"
+  },
+  "homepage": "https://automo.build",
+  "repository": "https://github.com/Desygner/automo-build-mcp",
+  "license": "MIT",
+  "keywords": [
+    "automo",
+    "automo build",
+    "automo-build"
+  ]
+}
