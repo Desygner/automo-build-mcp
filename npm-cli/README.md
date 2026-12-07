@@ -5,7 +5,7 @@ builder: describe software in plain language, get a real React, TypeScript and
 Supabase application, tested, reviewed and deployed.
 
 ```sh
-npx automo-build connect claude-code   # or codex, cursor, claude-ai
+npx automo-build connect claude-code   # or codex, grok, cursor, claude-ai
 ```
 
 That wires the remote MCP server (`https://mcp.automo.build/mcp`, OAuth

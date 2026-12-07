@@ -1,0 +1,34 @@
+{
+  "name": "automo-build",
+  "description": "The Automo Build plugin for Grok Build.",
+  "owner": {
+    "name": "Automo",
+    "url": "https://automo.build"
+  },
+  "plugins": [
+    {
+      "name": "automo-build",
+      "description": "Automo Build, the AI app builder with hosting (hosted MCP server + skills). Hand a build to a cloud builder, ask its CTO, Doctor, Security and QA agents, and publish; or host the app you write here, with a live preview, a database, sign-in and server functions. Sign in with your Automo Build account on first connection; no API key needed.",
+      "category": "deployment",
+      "homepage": "https://automo.build",
+      "keywords": [
+        "automo",
+        "automo build",
+        "automo-build"
+      ],
+      "domains": [
+        "automo.build",
+        "app.automo.build",
+        "mcp.automo.build"
+      ],
+      "author": {
+        "name": "Automo",
+        "url": "https://automo.build"
+      },
+      "source": {
+        "type": "local",
+        "path": "./plugins/grok"
+      }
+    }
+  ]
+}

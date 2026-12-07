@@ -17,7 +17,7 @@ an AI agent how to use it well.
 - MCP server: `https://mcp.automo.build/mcp` (Streamable HTTP, OAuth sign-in).
   Narrower catalogs at `/mcp/core` and `/mcp/observe`; append `/builders` to
   route build instructions through builder subagents.
-- One-command setup: `npx automo-build connect claude-code` (or `codex`,
+- One-command setup: `npx automo-build connect claude-code` (or `codex`, `grok`,
   `cursor`, `claude-ai`).
 - No account yet? Register your user via the auth.md protocol:
   https://automo.build/auth.md

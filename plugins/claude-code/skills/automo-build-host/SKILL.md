@@ -25,7 +25,7 @@ Not offered: server-side rendering, private realtime channels, full-text search,
 
 ## The steps
 
-1. **Connect once.** `npx automo-build connect claude-code` (or `cursor`, `codex`) adds the Automo Build tools. The person signs in when the first tool call opens the browser. `automo_get_hosting_kit` returns this guide, the backend guide and the client file to any connected agent.
+1. **Connect once.** `npx automo-build connect claude-code` (or `cursor`, `codex`, `grok`) adds the Automo Build tools. The person signs in when the first tool call opens the browser. `automo_get_hosting_kit` returns this guide, the backend guide and the client file to any connected agent.
 2. **Create the project.** `automo_create_project` with `await_git_push: true` and the person's name for the app. The answer carries the git remote and the commands for the next two steps.
 3. **Sign git in, once per computer.** `npx automo-build login`, then `npx automo-build git-setup`. The first opens the browser for the person.
 4. **Push.** `git remote add automo <remote>`, then `git push automo HEAD:main`. The first push starts the project: it installs, builds the preview, creates the backend from `backend/` and applies the migrations. The push answers with the project's address.

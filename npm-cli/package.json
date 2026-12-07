@@ -1,7 +1,7 @@
 {
   "name": "automo-build",
-  "version": "0.2.0",
-  "description": "Connect your AI tool to Automo Build, the AI app builder: one command wires the MCP server into Claude Code, Cursor or Codex.",
+  "version": "0.2.1",
+  "description": "Connect your AI tool to Automo Build, the AI app builder: one command wires the MCP server into Claude Code, Cursor, Codex or Grok Build.",
   "homepage": "https://automo.build",
   "repository": {
     "type": "git",

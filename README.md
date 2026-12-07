@@ -25,6 +25,7 @@ Sign-in is OAuth in the browser on first use. There is no API key and no client 
 | Claude.ai | Settings, Connectors, Add custom connector, `https://mcp.automo.build/mcp` |
 | Cursor | Install the Automo Build plugin, or `npx automo-build connect cursor` |
 | Codex | `npx automo-build connect codex` |
+| Grok Build | `grok plugin install Desygner/automo-build-mcp#plugins/grok --trust`, or `npx automo-build connect grok` |
 | Cline | Add the server below to `cline_mcp_settings.json` |
 | Any MCP client | Add `https://mcp.automo.build/mcp` as a remote Streamable HTTP server |
 
@@ -57,6 +58,7 @@ Narrower catalogs live at `/mcp/core` (the core operator set) and `/mcp/observe`
 - `plugins/claude-code`: the Claude plugin (Claude Code and Cowork), with the operator skill, first-run setup and `/automo-handoff`.
 - `plugins/cursor`: the Cursor plugin, with the same server and skill.
 - `plugins/openai`: the ChatGPT and Codex plugin.
+- `plugins/grok`: the Grok Build plugin, listed in this repository's own Grok marketplace (`.grok-plugin/marketplace.json`).
 - `npm-cli`: `npx automo-build connect`.
 
 Everything here is generated from the Automo Build runtime; edits made directly in this repository are overwritten.

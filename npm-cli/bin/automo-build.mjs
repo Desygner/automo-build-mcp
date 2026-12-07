@@ -22,6 +22,11 @@ const CLIENTS = {
     command: ['codex', 'mcp', 'add', NAME, '--url', SERVER_URL],
     note: 'Then approve the sign-in when Codex prompts.',
   },
+  grok: {
+    label: 'Grok Build',
+    command: ['grok', 'mcp', 'add', '--transport', 'http', NAME, SERVER_URL],
+    note: 'Grok opens the browser to sign in on first use.',
+  },
   cursor: {
     label: 'Cursor',
     command: null,

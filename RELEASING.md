@@ -12,7 +12,7 @@ scripts/release.sh           # publish npm and the MCP registry
 4. `scripts/release.sh`, then `--check` must say "everything is published".
 
 **Do not edit generated files.** Only these are written by hand: `AGENTS.md`, `plugin.json`, `npm-cli/`,
-`.claude-plugin/`, `scripts/`, `plugins/*/assets/`, this file.
+`.claude-plugin/`, `scripts/`, `plugins/*/assets/`, `LICENSE`, this file.
 
 **New machine:** install `mcp-publisher`, copy `.env.example` to `.env`, fill the two values.
 
@@ -22,6 +22,7 @@ scripts/release.sh           # publish npm and the MCP registry
 |---|---|
 | ChatGPT and Codex | A person at platform.openai.com/plugins. Steps below |
 | Claude Connectors | A submission at claude.ai/directory/manage, with a test account that has a built project |
+| Grok Build | A pull request to xai-org/plugin-marketplace. Steps below |
 | Cursor Marketplace | Nothing. Submitted 2026-10-19, in review |
 | Cline | Not possible: needs a sign-in method the server does not offer |
 
@@ -34,3 +35,18 @@ scripts/release.sh           # publish npm and the MCP registry
 4. Submit. After approval, press Publish plugin.
 
 Official steps: https://developers.openai.com/apps-sdk/deploy/submission
+
+## Grok Build marketplace
+
+The plugin is `plugins/grok`; this repository's `.grok-plugin/marketplace.json` already lists it, so
+`grok plugin install Desygner/automo-build-mcp#plugins/grok --trust` works before xAI does.
+
+1. Push here, then take the commit: `git ls-remote https://github.com/Desygner/automo-build-mcp.git HEAD`.
+2. Fork xai-org/plugin-marketplace. Append to `.grok-plugin/marketplace.json` the `automo-build` entry from this
+   repository's `.grok-plugin/marketplace.json`, with `source` replaced by
+   `{ "source": "url", "url": "https://github.com/Desygner/automo-build-mcp.git", "sha": "<commit>", "path": "plugins/grok" }`.
+3. `python3 scripts/generate-plugin-index.py`, then `python3 scripts/validate-catalog.py` and
+   `python3 scripts/generate-plugin-index.py --check`. Commit both files and open the pull request.
+4. An update is the same entry with a new `sha`. Never a second entry.
+
+Official steps: https://github.com/xai-org/plugin-marketplace/blob/main/CONTRIBUTING.md
