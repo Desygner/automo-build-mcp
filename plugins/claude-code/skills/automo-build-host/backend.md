@@ -33,9 +33,10 @@ create index if not exists todos_owner_idx on todos (owner_id);
 ```
 
 - Ids: `integer primary key`. Do not use uuid generator functions in defaults.
-- Timestamps: the `strftime(...)` default above; never `now()` (that is Postgres).
+- Column defaults that call a function need parentheses: `default (auth.uid())` for ownership and the `default (strftime(...))` above for timestamps, never `default now()`.
+- Use unqualified app table names, without a `public.` schema prefix.
 - Relations: `references other_table (id)` with `on delete cascade` where it fits. Foreign keys are enforced, and they are what makes embedded selects work (`db.from('posts').select('title, author:profiles(name)')`).
-- No triggers, no views, no `pragma`, no `begin`/`commit` (each file already runs in one transaction).
+- Views: `create or replace view name as …` with one `select`, or `select`s joined by `union all` with named columns and the same column count in each branch. No triggers, `pragma`, or `begin`/`commit` (each file already runs in one transaction).
 - Changing a table later: `alter table … add column …`, `alter table … rename column …`, `drop table if exists …`. To change a column's type, create a new table, copy the rows, drop the old one and rename, all in one migration.
 
 ## 2. Access policies
@@ -67,7 +68,7 @@ create policy "team reads" on documents
 - `using (…)` picks the rows an operation can see; `with check (…)` must hold for rows being written. An insert that fails `with check` is refused with an error; nothing is stored.
 - Several policies for the same operation are combined with OR. Add `as restrictive` to make one that must also hold (AND).
 - Inside policies: column names, `auth.uid()`, `auth.role()`, `auth.jwt() ->> 'email'`, comparisons, `and`/`or`/`not`, `is null`, `in (…)`, `like`/`ilike`, `coalesce`, and `exists (select 1 from other_table where …)`. A policy using anything else is refused when the migration is applied, with the reason.
-- **No cycles between tables.** A subquery inside a policy only sees the rows that table's own read policy allows, so when table A's policies read table B and B's read policy reads A back, the migration is refused with "infinite recursion detected in policy", exactly as Postgres refuses it. A `security definer` policy helper breaks a cycle: a `language sql` function whose body is one expression, which reads its tables without their policies (`create function is_member(_team integer) returns boolean language sql stable security definer as $$ select exists (select 1 from members m where m.team_id = _team and m.user_id = auth.uid()) $$`, then `using (is_member(team_id))`). Otherwise keep one direction only: the shared table's policies may read the membership table, and the membership table's policies never read the shared one. A check that needs both, such as "only a loan's owner may add members to it", goes in a function (§7) that verifies ownership and then writes with the service key.
+- **No cycles between tables.** A subquery inside a policy only sees the rows that table's own read policy allows, so when table A's policies read table B and B's read policy reads A back, the migration is refused with "infinite recursion detected in policy", exactly as Postgres refuses it. Policy helpers are the only functions a migration may define. A `security definer` policy helper breaks a cycle: a `language sql` function whose body is one expression, which reads its tables without their policies (`create or replace function is_member(_team integer) returns boolean language sql stable security definer as $$ select exists (select 1 from members m where m.team_id = _team and m.user_id = auth.uid()) $$`, then `using (is_member(team_id))`). Otherwise keep one direction only: the shared table's policies may read the membership table, and the membership table's policies never read the shared one. A check that needs both, such as "only a loan's owner may add members to it", goes in a function (§7) that verifies ownership and then writes with the service key.
 
 ```sql
 -- Loans are read by their owner and by members; members never look back at loans.

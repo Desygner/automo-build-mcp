@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "build.automo/automo-build",
   "title": "Automo Build",
-  "description": "Operate Automo Build, the AI app builder, as yourself: projects, builds, QA, security, deployments.",
-  "version": "0.2.0",
+  "description": "Build apps with Automo Build, or host the app your own agent writes: preview, backend and publish.",
+  "version": "0.2.1",
   "websiteUrl": "https://automo.build",
   "repository": {
     "url": "https://github.com/Desygner/automo-build-mcp",

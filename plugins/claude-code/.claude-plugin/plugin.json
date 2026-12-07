@@ -1,6 +1,6 @@
 {
   "name": "automo-build",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Operate Automo Build, the AI app builder, from Claude: build, diagnose, test and ship your projects, ask its CTO, Doctor, Security and QA agents, or host the app your own agent writes: preview, backend and publish in one place.",
   "homepage": "https://automo.build",
   "author": {
